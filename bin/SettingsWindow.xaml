@@ -1,0 +1,70 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStartupLocation="CenterScreen" Title="耳机自动切换"
+        Width="640" Height="390" MinWidth="560" MinHeight="370">
+  <Window.Resources><ResourceDictionary Source="WindowTheme.xaml"/></Window.Resources>
+  <DockPanel Margin="24,20,24,18">
+    <Grid DockPanel.Dock="Top" Margin="0,0,0,16">
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Text="当前输出" Foreground="{StaticResource Muted}" Margin="0,0,9,0" VerticalAlignment="Center"/>
+          <TextBlock x:Name="lblDefault" Text="正在读取…" FontSize="17" FontWeight="SemiBold" MaxWidth="290" TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+          <Ellipse x:Name="stateDot" Width="7" Height="7" Fill="{StaticResource Muted}" Margin="1,0,7,0"/>
+          <TextBlock x:Name="lblAgent" Text="检查中" Foreground="{StaticResource Muted}" FontSize="12"/>
+          <TextBlock x:Name="lblLink" Foreground="{StaticResource Muted}" FontSize="12" Margin="8,0,0,0"/>
+        </StackPanel>
+      </StackPanel>
+      <Button x:Name="btnToggle" Grid.Column="1" Content="启动后台" VerticalAlignment="Center"/>
+    </Grid>
+
+    <Grid DockPanel.Dock="Bottom" Margin="0,13,0,0">
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <StackPanel VerticalAlignment="Center">
+        <TextBlock x:Name="status" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,8,3" AutomationProperties.LiveSetting="Polite"/>
+        <StackPanel Orientation="Horizontal">
+          <Button x:Name="btnAdapt" Content="适配接收器" Style="{StaticResource Quiet}" Padding="0,4,12,4" MinHeight="27"/>
+          <Button x:Name="btnLog" Content="日志" Style="{StaticResource Quiet}" Padding="8,4" MinHeight="27">
+            <Button.ToolTip><TextBlock x:Name="lblEvent" Text="暂无切换记录"/></Button.ToolTip>
+          </Button>
+        </StackPanel>
+      </StackPanel>
+      <Button x:Name="btnApply" Grid.Column="1" Content="保存并应用" Style="{StaticResource Primary}"
+              MinWidth="114" MinHeight="40" VerticalAlignment="Bottom"/>
+    </Grid>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel>
+        <Border Background="{StaticResource Surface}" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="10" Padding="14,10">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="94"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <TextBlock Text="耳机关机时" VerticalAlignment="Center" FontWeight="SemiBold"/>
+            <ComboBox x:Name="cmbSpeaker" Grid.Column="1" AutomationProperties.Name="耳机关机时的输出"/>
+            <Button x:Name="btnTestS" Grid.Column="2" Content="试切" Margin="8,0,0,0" ToolTip="试切到耳机关机时的输出"/>
+            <TextBlock Text="耳机开机时" Grid.Row="1" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,8,0,0"/>
+            <ComboBox x:Name="cmbHeadset" Grid.Row="1" Grid.Column="1" Margin="0,8,0,0" AutomationProperties.Name="耳机开机时的输出"/>
+            <Button x:Name="btnTestH" Grid.Row="1" Grid.Column="2" Content="试切" Margin="8,8,0,0" ToolTip="试切到耳机开机时的输出"/>
+          </Grid>
+        </Border>
+        <Grid Margin="0,6,0,7">
+          <CheckBox x:Name="chkOnlyActive" Content="仅显示已连接设备" IsChecked="True" VerticalAlignment="Center"
+                    ToolTip="已选中的设备会继续显示"/>
+          <Button x:Name="btnRefresh" Content="刷新设备" Style="{StaticResource Quiet}" HorizontalAlignment="Right" MinHeight="30" Padding="10,4"/>
+        </Grid>
+        <Border BorderThickness="0,1,0,0" BorderBrush="{StaticResource Stroke}" Padding="0,11,0,0">
+          <WrapPanel>
+            <CheckBox x:Name="chkAuto" Content="登录后自动启动" Margin="0,0,23,5"/>
+            <CheckBox x:Name="chkComms" Content="同时切换通话输出" Margin="0,0,0,5"/>
+          </WrapPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</Window>
